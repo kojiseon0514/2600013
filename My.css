@@ -1,0 +1,565 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Dotum', '굴림', 'Malgun Gothic', sans-serif;
+}
+
+/* 1. 싸이월드 특유의 회색 모눈종이 배경 */
+body {
+  background-color: #d9d9d9;
+  background-image: 
+    linear-gradient(#cccccc 1px, transparent 1px),
+    linear-gradient(90deg, #cccccc 1px, transparent 1px);
+  background-size: 16px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* 2. 바깥 하늘색 하드커버 스킨 */
+.cyworld-outer {
+  width: 980px;
+  background-color: #9ecce6;
+  border: 1px solid #6c9db8;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* 3. 안쪽 흰색 점선 바느질 테두리 */
+.cyworld-dashed {
+  border: 1.5px dashed #ffffff;
+  border-radius: 10px;
+  padding: 14px;
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* 상단 날짜 / 타이틀 / BGM 줄 */
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 8px 8px 8px;
+  font-size: 11px;
+  color: #333;
+}
+.today-box {
+  width: 220px;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+.today-num {
+  color: #ff3300;
+  font-weight: bold;
+}
+.title-box {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 15px;
+}
+.hompy-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #1d5d82;
+  letter-spacing: -0.5px;
+}
+
+/* BGM 미니 플레이어 및 멜론 팝업 */
+.bgm-wrap {
+  position: relative;
+}
+.bgm-mini {
+  background-color: #f2f2f2;
+  border: 1px solid #aaaaaa;
+  padding: 3px 8px;
+  font-size: 11px;
+  color: #333;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.bgm-marquee {
+  width: 130px;
+}
+.player-popup {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 26px;
+  z-index: 100;
+  background-color: #ffffff;
+  border: 1px solid #666666;
+  padding: 6px;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+  width: 250px;
+}
+.popup-title {
+  font-size: 11px;
+  font-weight: bold;
+  color: #238db7;
+  margin-bottom: 4px;
+}
+.popup-desc {
+  font-size: 10px;
+  color: #555555;
+  margin-bottom: 6px;
+}
+.melon-btn {
+  display: block;
+  text-align: center;
+  background-color: #00cd3c;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 5px;
+  border-radius: 3px;
+}
+
+/* 본문 레이아웃 */
+.main-body {
+  display: flex;
+  position: relative;
+}
+
+/* 왼쪽 프로필 속지 */
+.left-box {
+  width: 220px;
+  background-color: #ffffff;
+  border: 1px solid #999999;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* TODAY IS 기분 박스 */
+.today-is {
+  border: 1px solid #cccccc;
+  background-color: #f9f9f9;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #238db7;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.today-is select {
+  border: none;
+  background: transparent;
+  font-size: 11px;
+  color: #333;
+  outline: none;
+  cursor: pointer;
+}
+
+/* 프로필 사진 & 자기소개 */
+.profile-photo {
+  width: 100%;
+  height: 150px;
+  background-color: #f2f7fa;
+  border: 1px solid #dddddd;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+  overflow: hidden;
+  padding: 4px;
+}
+.minimi-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.profile-bio {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #444;
+  min-height: 95px;
+  padding-bottom: 10px;
+  border-bottom: 1px dotted #bbbbbb;
+  word-break: keep-all;
+}
+
+/* HISTORY & 일촌 파도타기 */
+.history-area {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.history-label {
+  color: #238db7;
+  font-weight: bold;
+  font-size: 10px;
+  border-bottom: 1px solid #eeeeee;
+  margin-bottom: 4px;
+}
+.insta-link {
+  display: inline-block;
+  margin-top: 4px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+.insta-link:hover {
+  text-decoration: underline;
+}
+.surfing-select {
+  width: 100%;
+  margin-top: 8px;
+  padding: 3px;
+  font-size: 11px;
+  border: 1px solid #aaaaaa;
+}
+
+/* 왼쪽-오른쪽 연결 스프링 고리 */
+.spring-rings {
+  width: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 45px 0;
+  z-index: 5;
+}
+.ring {
+  width: 24px;
+  height: 7px;
+  margin-left: -5px;
+  background: linear-gradient(to bottom, #ffffff, #999999);
+  border: 1px solid #666666;
+  border-radius: 4px;
+}
+
+/* 오른쪽 메인 속지 (세로 방향 고정) */
+.right-box {
+  flex: 1;
+  background-color: #ffffff;
+  border: 1px solid #999999;
+  border-radius: 10px;
+  padding: 16px 20px;
+  min-height: 470px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 상단 2단 (Updated news + 현황 표) */
+.top-dashboard {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.news-col {
+  flex: 1.25;
+}
+.stats-col {
+  flex: 1;
+}
+.cy-sec-title {
+  font-size: 12px;
+  font-weight: bold;
+  color: #238db7;
+  border-bottom: 1px solid #cccccc;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+.sec-sub-title {
+  font-size: 9px;
+  color: #888888;
+  font-weight: normal;
+  margin-left: 4px;
+  letter-spacing: 0.3px;
+}
+.cy-news-list {
+  list-style: none;
+  font-size: 11px;
+  line-height: 1.85;
+  color: #333333;
+}
+.cy-news-list li {
+  position: relative;
+  padding-left: 10px;
+}
+.cy-news-list li::before {
+  content: "•";
+  position: absolute;
+  left: 2px;
+  color: #999999;
+  font-size: 10px;
+}
+
+/* 오른쪽 위 3x2 현황 테이블 */
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  margin-top: 16px;
+  background-color: #fbfbfb;
+}
+.stats-table td {
+  width: 50%;
+  border: 1px solid #d4d4d4;
+  padding: 4px 7px;
+  color: #333333;
+  white-space: nowrap;
+}
+.stats-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.stats-link:hover {
+  background-color: #f0f7fb;
+}
+
+/* 오리지널 미니룸 영역 */
+.miniroom-wrap {
+  margin-bottom: 16px;
+}
+.miniroom-stage {
+  width: 100%;
+  height: 235px;
+  border: 1px solid #cccccc;
+  background: url('miniroom_bg.png') center/cover no-repeat;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 16px;
+  overflow: hidden;
+}
+
+/* 꼬리 달린 싸이월드 말풍선 */
+.speech-bubble {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid #888888;
+  border-radius: 10px;
+  padding: 4px 12px;
+  font-size: 11px;
+  color: #333333;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+}
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 5px 5px 0;
+  border-style: solid;
+  border-color: #ffffff transparent transparent;
+}
+
+/* 친구평 (What friends say) */
+.friends-say-box {
+  background-color: #f4f4f4;
+  border: 1px solid #dddddd;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+.friends-say-box span {
+  color: #238db7;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.friends-say-box input {
+  padding: 3px 6px;
+  border: 1px solid #bbbbbb;
+  font-size: 11px;
+}
+.friends-say-box #sayName {
+  width: 65px;
+  flex: none;
+}
+.friends-say-box #sayInput {
+  flex: 1;
+}
+.friends-say-box button {
+  padding: 3px 10px;
+  background-color: #ffffff;
+  border: 1px solid #999999;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.say-list {
+  list-style: none;
+  font-size: 11px;
+  line-height: 1.8;
+  color: #444;
+  min-height: 55px;
+}
+.say-list a {
+  color: #238db7;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* 오른쪽 각진 세로 탭 메뉴 */
+.side-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 22px;
+}
+.tab {
+  width: 66px;
+  padding: 6px 4px;
+  background-color: #238db7;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 11px;
+  text-align: center;
+  border: 1px solid #186685;
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+}
+.tab.active {
+  background-color: #ffffff;
+  color: #222222;
+  font-weight: bold;
+  border-color: #999999;
+  margin-left: -1px;
+}
+/* 한 페이지 탭 전환 패널 */
+.tab-panel {
+  display: none;
+}
+.tab-panel.active {
+  display: block;
+}
+
+/* 갤러리 표 및 사진 크기 */
+.gallery-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  text-align: center;
+}
+.gallery-table td {
+  border: 1px solid #cce3ee;
+  background-color: #f9fcfe;
+  padding: 10px;
+}
+.gallery-thumb {
+  width: 135px;
+  height: 135px;
+  object-fit: cover;
+  border: 1px solid #cccccc;
+}
+.gallery-caption {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #333333;
+}
+
+/* 방명록 경고 문구 */
+.guest-notice {
+  font-size: 11px;
+  color: #e04f5f;
+  margin-bottom: 8px;
+}
+
+/* 방명록 등록된 글 카드 디자인 */
+.guest-list {
+  list-style: none;
+  margin-top: 12px;
+}
+.guest-list li {
+  border: 1px solid #d5e2ea;
+  background-color: #f9fcfe;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #333333;
+}
+
+/* 카카오스토리 스타일 공지사항 피드 카드 */
+.story-card {
+  border: 1px solid #d5e2ea;
+  background-color: #ffffff;
+  padding: 12px;
+  margin-top: 10px;
+  margin-bottom: 12px;
+}
+.story-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed #e0ebf2;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+.story-writer {
+  font-size: 12px;
+  font-weight: bold;
+  color: #2c6e91;
+}
+.story-date {
+  font-size: 11px;
+  color: #888888;
+}
+
+/* 왼쪽 작은 사진 + 오른쪽 본문 가로 배치 */
+.story-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.story-thumb-link {
+  flex-shrink: 0;
+}
+.story-img {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border: 1px solid #d5e2ea;
+  background-color: #f9fcfe;
+  display: block;
+}
+.story-content {
+  flex: 1;
+}
+.story-title {
+  font-size: 12px;
+  color: #333333;
+  margin-bottom: 6px;
+}
+.story-caption {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #666666;
+  margin: 0;
+}
+
+/* Q&A 질문 및 주인장 답변 스타일 */
+.qna-q {
+  font-weight: bold;
+  color: #2c6e91;
+}
+.qna-a {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed #d5e2ea;
+  color: #e04f5f;
+  font-size: 11px;
+}

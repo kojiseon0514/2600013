@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>좋은 사람들과 좋은 시간 - 지선's Page</title>
+  <link rel="stylesheet" href="My.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <div class="cyworld-outer">
+    <div class="cyworld-dashed">
+
+      <!-- 상단 헤더 -->
+      <header class="top-header">
+        <div class="today-box">
+          <span id="todayDate"></span> | <span class="today-num" id="dDayCount">D+1</span>
+        </div>
+        <div class="title-box">
+          <div>
+            <span class="hompy-title">지선님의 미니홈피</span>
+          </div>
+
+          <!-- BGM 바 (클릭 시 플레이리스트 팝업 열림) -->
+          <div class="bgm-wrap">
+            <div id="bgmToggle" class="bgm-mini">
+              <span>💿</span>
+              <marquee scrollamount="2" class="bgm-marquee">프리스타일 - Y (Please Tell Me Why)</marquee>
+              <span>▼</span>
+            </div>
+
+            <div id="playerPopup" class="player-popup">
+              <div class="popup-title">🎵 지선이의 BGM 플레이리스트</div>
+              <p class="popup-desc">Melon 플레이리스트로 바로 이동합니다.</p>
+              <a href="https://kko.to/udgim3xOxZ" target="_blank" class="melon-btn">
+                🍈 멜론 플레이리스트 열기
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 메인 본문 -->
+      <div class="main-body">
+
+        <!-- 왼쪽 프로필 영역 -->
+        <aside class="left-box">
+          <div>
+            <div class="today-is">
+              <span>TODAY IS..</span>
+              <select>
+                <option>😎 힙함</option>
+                <option>🔥 열공</option>
+                <option>😊 행복</option>
+                <option>🍲 배고픔</option>
+                <option>🐶 산책중</option>
+                <option>🤬 화남</option>
+              </select>
+            </div>
+
+            <!-- 프로필 미니미 사진 적용 -->
+            <div class="profile-photo">
+              <img src="minimi.png" alt="지선 미니미" class="minimi-img">
+            </div>
+
+            <div class="profile-bio">
+              안녕? 나 지선이💋<br>
+              군산대 컴소특 1학년<br>
+              퀸의 마인드 알지? 🤟<br>
+              칭구들은 방명록에 흔적 남겨~✨
+            </div>
+          </div>
+
+          <div class="history-area">
+            <div class="history-label">▶ HISTORY</div>
+            <div><strong>고지선</strong> (♀) 2007.05.14</div>
+            <div>전북 익산 / 군산대</div>
+            <a href="https://www.instagram.com/riwlujs_n" target="_blank" class="insta-link">☞ 인스타 @riwlujs_n</a>
+
+            <select class="surfing-select" id="surfingSelect">
+              <option value="">★ 정보 ★</option>
+              <option value="https://www.instagram.com/riwlujs_n">인스타그램 (riwlujs_n)</option>
+              <option value="https://www.kunsan.ac.kr">국립군산대학교</option>
+            </select>
+          </div>
+        </aside>
+
+        <!-- 가운데 스프링 고리 4개 -->
+        <div class="spring-rings">
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+        </div>
+
+        <!-- 오른쪽 메인 속지 -->
+        <main class="right-box">
+
+          <!-- [탭 1] 홈 -->
+          <div id="tab-home" class="tab-panel active">
+            <!-- 상단 뉴스 & 현황표 -->
+            <div class="top-dashboard">
+              <div class="news-col">
+                <div class="cy-sec-title">Updated news <span class="sec-sub-title">TODAY STORY</span></div>
+                <ul class="cy-news-list">
+                  <li>기초웹프로그래밍 과제 완성중!</li>
+                  <li>멍멍 🐾</li>
+                  <li>아이고..종강이야..</li>
+                  <li>20.9999.....살</li>
+                </ul>
+              </div>
+
+              <div class="stats-col">
+                <table class="stats-table">
+                  <tr>
+                    <td><a href="#" class="stats-link menu-trigger" data-target="tab-jukebox">쥬크박스🎤</a></td>
+                    <td><a href="#" class="stats-link menu-trigger" data-target="tab-diary">다이어리🗝️</a></td>
+                  </tr>
+                  <tr>
+                    <td><a href="#" class="stats-link menu-trigger" data-target="tab-gallery">갤러리📸</a></td>
+                    <td><a href="#" class="stats-link menu-trigger" data-target="tab-guestbook">방명록📬</a></td>
+                  </tr>
+                  <tr>
+                    <td><a href="#" class="stats-link menu-trigger" data-target="tab-notice">공지사항📌</a></td>
+                    <td><a href="#" class="stats-link menu-trigger" data-target="tab-qna">Q&amp;A💬</a></td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+
+            <!-- 미니룸 -->
+            <div class="miniroom-wrap">
+              <div class="cy-sec-title">Mini Room</div>
+              <div class="miniroom-stage">
+                <div class="speech-bubble">같이 눈사람 만들래?</div>
+              </div>
+            </div>
+
+            <!-- 친구평 -->
+            <div>
+              <div class="cy-sec-title">What friends say</div>
+              <div class="friends-say-box">
+                <span>Friends Say</span>
+                <input type="text" id="sayName" placeholder="닉네임" autocomplete="off" maxlength="10">
+                <input type="text" id="sayInput" placeholder="친구와 나누고 싶은 이야기를 남겨보세요~!" autocomplete="off" maxlength="50">
+                <button type="button" id="sayBtn">확인</button>
+              </div>
+              <ul class="say-list" id="sayList"></ul>
+            </div>
+          </div>
+
+          <!-- [탭 2] 쥬크박스 -->
+          <div id="tab-jukebox" class="tab-panel">
+            <div class="cy-sec-title">Jukebox 🎤 <span class="sec-sub-title">지선이의 BGM 플레이리스트</span></div>
+
+            <div>🎀 TODAY'S BGM 🎀</div>
+            <div>💿♪ ♫</div>
+            <h3>지선이의 최애 플레이리스트 🎧</h3>
+            <p>
+              현재 대표 BGM : 프리스타일 - Y (Please Tell Me Why)<br>
+              아래 버튼을 누르면 지선이의 실제 멜론 플레이리스트로 바로 이동해! ✨
+            </p>
+
+            <a href="https://kko.to/udgim3xOxZ" target="_blank">
+              🍈 멜론 플레이리스트 들으러 가기 ♥
+            </a>
+          </div>
+
+          <!-- [탭 3] 다이어리 -->
+          <div id="tab-diary" class="tab-panel">
+            <div class="cy-sec-title">Diary 🗝️ <span class="sec-sub-title">지선이의 일기장</span></div>
+
+            <h4>📅 2026.12.10 (THU)</h4>
+            <p>
+              과제 마감을 하루 앞두고 발등에 불 떨어지듯 과제를 하고있다..!<br>
+              종강하고 맛있는거 먹고, 맘 편하게 술 마시고 놀고싶다ㅜㅜ 🍺✨
+            </p>
+          </div>
+
+          <!-- [탭 4] 갤러리 -->
+          <div id="tab-gallery" class="tab-panel">
+            <div class="cy-sec-title">Gallery 📸 <span class="sec-sub-title">사진을 누르면 크게 보여요!</span></div>
+
+            <table class="gallery-table">
+              <tr>
+                <td>
+                  <a href="photo1.jpg" target="_blank">
+                    <img src="photo1.jpg" alt="첫 번째 사진" class="gallery-thumb">
+                  </a>
+                  <p class="gallery-caption">마지막 교복</p>
+                </td>
+                <td>
+                  <a href="photo2.jpg" target="_blank">
+                    <img src="photo2.jpg" alt="두 번째 사진" class="gallery-thumb">
+                  </a>
+                  <p class="gallery-caption">❤️</p>
+                </td>
+                <td>
+                  <a href="photo3.jpg" target="_blank">
+                    <img src="photo3.jpg" alt="세 번째 사진" class="gallery-thumb">
+                  </a>
+                  <p class="gallery-caption">걸스토크 오백뻔~♡</p>
+                </td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- [탭 5] 방명록 -->
+          <div id="tab-guestbook" class="tab-panel">
+            <div class="cy-sec-title">Guestbook 📬</div>
+
+            <p class="guest-notice">※ 욕설이나 비난, 악성 댓글은 삼가주세요! 예쁜 말만 남겨주세요 ♥</p>
+
+            <div class="friends-say-box">
+              <span>방명록</span>
+              <input type="text" id="guestNick" placeholder="닉네임" autocomplete="off" maxlength="10">
+              <input type="text" id="guestMsg" placeholder="방명록을 남겨주세요. (최대 100자)" autocomplete="off" maxlength="100">
+              <button type="button" id="guestBtn">확인</button>
+            </div>
+
+            <ul class="guest-list" id="guestList"></ul>
+          </div>
+
+          <!-- [탭 6] 공지사항 -->
+          <div id="tab-notice" class="tab-panel">
+            <div class="cy-sec-title">Notice 📌 <span class="sec-sub-title">지선이의 공지 &amp; 일상 피드</span></div>
+
+            <!-- 피드 카드 1 -->
+            <div class="story-card">
+              <div class="story-header">
+                <span class="story-writer">👑 지선 (주인장)</span>
+                <span class="story-date">2026.12.11</span>
+              </div>
+
+              <div class="story-body">
+                <a href="시간표.png" target="_blank" class="story-thumb-link">
+                  <img src="시간표.png" alt="지선이 시간표" class="story-img">
+                </a>
+                <div class="story-content">
+                  <div class="story-title">📌 <strong>[공지] 이번 학기 시간표 공유!</strong></div>
+                  <p class="story-caption">
+                    공강 시간 확인하고 연락해 줘~<br>
+                    수업 중엔 답장 느릴 수 있음! 🏫✨
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- [탭 7] Q&A -->
+          <div id="tab-qna" class="tab-panel">
+            <div class="cy-sec-title">Q&amp;A 💬 <span class="sec-sub-title">무엇이든 물어보세요!</span></div>
+
+            <p class="guest-notice">※ 모든 질문은 익명으로 등록돼요! 궁금한 점을 남겨주세요 ♥</p>
+
+            <div class="friends-say-box">
+              <span>Ask Me :</span>
+              <input type="text" id="qnaMsg" placeholder="무엇이든 물어보살" autocomplete="off" maxlength="100">
+              <button type="button" id="qnaBtn">질문</button>
+            </div>
+
+            <ul class="guest-list" id="qnaList"></ul>
+            <li>
+                <div class="qna-a">↳ <strong>A. 주인장:</strong> 궁금하면 500원</div>
+              </li>
+          </div>
+
+        </main>
+
+        <!-- 오른쪽 세로 탭 -->
+        <nav class="side-tabs">
+          <a href="#" class="tab menu-trigger active" data-target="tab-home">홈</a>
+          <a href="#" class="tab menu-trigger" data-target="tab-jukebox">쥬크박스</a>
+          <a href="#" class="tab menu-trigger" data-target="tab-diary">다이어리</a>
+          <a href="#" class="tab menu-trigger" data-target="tab-gallery">갤러리</a>
+          <a href="#" class="tab menu-trigger" data-target="tab-guestbook">방명록</a>
+          <a href="#" class="tab menu-trigger" data-target="tab-notice">공지사항</a>
+          <a href="#" class="tab menu-trigger" data-target="tab-qna">Q&amp;A</a>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      // 오늘 날짜(2026.12.10 THU) + 오픈일 기준 D+일수 자동 계산
+      const startDate = new Date('2026-12-10T00:00:00');
+      const now = new Date();
+      const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      const week = days[now.getDay()];
+      $('#todayDate').text(`${year}.${month}.${day} (${week})`);
+
+      const todayMidnight = new Date(year, now.getMonth(), now.getDate());
+      const diffDays = Math.floor((todayMidnight - startDate) / (1000 * 60 * 60 * 24)) + 1;
+      $('#dDayCount').text(`D+${diffDays > 0 ? diffDays : 1}`);
+
+      // BGM 바 클릭 시 멜론 플레이리스트 팝업 토글
+      $('#bgmToggle').click(function() {
+        $('#playerPopup').slideToggle(150);
+      });
+
+      // 저장된 방명록 불러오기
+      if (localStorage.getItem('myGuestbook')) {
+        $('#guestList').html(localStorage.getItem('myGuestbook'));
+      }
+
+      // 방명록 등록 및 브라우저에 영구 저장
+      $('#guestBtn').click(function() {
+        const nick = $('#guestNick').val().trim() || '익명';
+        const msg = $('#guestMsg').val().trim();
+        if (!msg) return;
+
+        $('#guestList').prepend(`<li>${msg} <span class="friend-meta">(${nick})</span></li>`);
+        $('#guestMsg').val('');
+
+        localStorage.setItem('myGuestbook', $('#guestList').html());
+      });
+
+      // 저장된 Q&A 불러오기
+      if (localStorage.getItem('myQna')) {
+        $('#qnaList').html(localStorage.getItem('myQna'));
+      }
+
+      // Q&A 익명 질문 등록 및 저장
+      $('#qnaBtn').click(function() {
+        const msg = $('#qnaMsg').val().trim();
+        if (!msg) return;
+
+        $('#qnaList').prepend(`
+          <li>
+            <span class="qna-q">Q.</span> ${msg} <span class="friend-meta">(익명)</span>
+          </li>
+        `);
+        $('#qnaMsg').val('');
+
+        localStorage.setItem('myQna', $('#qnaList').html());
+      });
+
+      // 일촌 파도타기 이동
+      $('#surfingSelect').change(function() {
+        const url = $(this).val();
+        if (url) {
+          window.open(url, '_blank');
+          $(this).val('');
+        }
+      });
+
+      // 상단 표 & 오른쪽 세로 탭 클릭 시 한 페이지 내 화면 전환
+      $('.menu-trigger').click(function(e) {
+        e.preventDefault();
+        const targetId = $(this).data('target');
+
+        $('.tab-panel').removeClass('active');
+        $('#' + targetId).addClass('active');
+
+        $('.side-tabs .tab').removeClass('active');
+        $('.side-tabs .tab[data-target="' + targetId + '"]').addClass('active');
+      });
+
+      // 홈 화면 하단 '친구평' 등록 함수 (닉네임 필수 입력 + 최신 3개만 유지)
+      function addSay() {
+        const name = $('#sayName').val().trim();
+        const text = $('#sayInput').val().trim();
+
+        if (!name) {
+          alert('닉네임을 입력해 주세요!');
+          $('#sayName').focus();
+          return;
+        }
+
+        if (!text) {
+          alert('친구평 내용을 입력해 주세요!');
+          $('#sayInput').focus();
+          return;
+        }
+
+        $('#sayList').prepend(`<li>• ${text} (<a href="#">${name}</a>)</li>`);
+
+        if ($('#sayList li').length > 3) {
+          $('#sayList li:last').remove();
+        }
+
+        $('#sayInput').val('').focus();
+      }
+
+      $('#sayBtn').click(function() {
+        addSay();
+      });
+
+      $('#sayInput, #sayName').keypress(function(e) {
+        if (e.which === 13) {
+          addSay();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
